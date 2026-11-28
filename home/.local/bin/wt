@@ -3,6 +3,7 @@
 # the agent on the left, a shell in the worktree on the right (runs wt-setup first).
 #   wt [claude|codex] <name> [agent args...]    e.g. wt codex fix-loader "fix the flaky test"
 #   wt -n <count> [claude|codex] <name> [...]   same args to <count> agents, name-1..name-<count>
+#   wt -d [claude|codex] <name> [...]           open the window in the background, keep the current one
 #   wt --rm <name>                               remove a worktree and its branch, if nothing is lost
 # The agent defaults to claude. Unquoted words after the name are one prompt
 # (wt fix-loader fix the flaky test); flags go before it (wt fix-loader --model sonnet "prompt").
@@ -11,13 +12,14 @@
 # creates it from HEAD and `wt --rm` removes it.
 set -euo pipefail
 
-remove=false count=0 agent=claude
+remove=false count=0 agent=claude detach=
 case "${1:-}" in
   --rm) remove=true; shift ;;
   -n) count=$2; shift 2 ;;
+  -d) detach=-d; shift ;;
 esac
 case "${1:-}" in claude | codex) agent=$1; shift ;; esac
-[ $# -ge 1 ] || { sed -n '2,11p' "$0" >&2; exit 2; }
+[ $# -ge 1 ] || { sed -n '2,12p' "$0" >&2; exit 2; }
 name=$1; shift
 if [ $# -gt 1 ] && [[ $1 != -* ]]; then set -- "$*"; fi
 
@@ -62,5 +64,5 @@ open() {  # open <worktree name> <new-window focus flag> [agent args...]
 if [ "$count" -gt 0 ]; then
   for i in $(seq "$count"); do open "$name-$i" -d "$@"; done
 else
-  open "$name" "" "$@"
+  open "$name" "$detach" "$@"
 fi
