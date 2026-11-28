@@ -54,6 +54,8 @@ The status bar shows how much of the Claude and Codex plans you have used.
 > [!TIP]
 > From a shell, `wt fix-loader <task>` does the same as `prefix W`, and
 > `wt -n 3 refactor <task>` gives the same task to three agents at once.
+> An agent can do it too: the `worktree-agents` skill teaches Claude to start
+> others with `wt -d` (in the background), wait for them and read their branches.
 
 > [!IMPORTANT]
 > When Claude exits (`/exit`) it asks whether to keep the worktree. Codex does

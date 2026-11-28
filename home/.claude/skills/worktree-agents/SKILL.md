@@ -9,8 +9,9 @@ The user runs coding agents side by side in tmux: one window per agent, the agen
 and a shell in its worktree on the right. The tab of each window shows the agent's state and
 the user gets a desktop notification when one needs them. Agents you start through this
 interface show up there like the ones the user starts, so the user can watch, answer or take
-over any of them. Steering them is the user's job: you start them, watch them and collect the result. Agents started any other way are invisible to the user, which is the reason
-to go through `wt`.
+over any of them. Agents started any other way are invisible to the user, which is the reason
+to go through `wt`. Steering them is the user's job: you start them, watch them and collect
+the result.
 
 ## When this is the right tool
 
@@ -61,7 +62,13 @@ tmux list-panes -a -F '#{pane_id} #{session_name}:#{window_index} #{window_name}
 ```
 
 In an agent's window, pane 1 is the agent and pane 2 is its shell. Your own pane is
-`$TMUX_PANE`. The state between brackets is:
+`$TMUX_PANE`. The window is named after the worktree, so the agent's pane id is:
+
+```bash
+tmux list-panes -a -F '#{pane_id} #{window_name}' | awk '$2 == "fix-loader" { print $1; exit }'
+```
+
+The state between brackets is:
 
 | State | Meaning |
 | --- | --- |
@@ -127,8 +134,9 @@ asked for it.
 wt --rm fix-loader
 ```
 
-It removes the worktree and its branch, and refuses if there are uncommitted changes or
-unmerged commits, or while the Claude session in it is still open (the worktree is locked
-until the user exits it); do not force it, report what is left instead. Claude asks about its own
-worktree when it exits; Codex does not, so its worktrees always need `wt --rm`. Leave the
-windows open unless the user asked you to close them: they may still want to read them.
+It removes the worktree and its branch. It refuses if there are uncommitted changes or
+unmerged commits, and while the Claude session in it is still open (the worktree is locked
+until the user exits it); do not force it, report what is left instead. Claude asks the user
+about its own worktree when it exits; Codex does not, so its worktrees always need
+`wt --rm`. Leave the windows open unless the user asked you to close them: they may still
+want to read them.
