@@ -8,7 +8,7 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 
 # Directories under home/ linked as a whole; everything else is linked file by
 # file, so tools can keep their own files next to ours (~/.claude, ~/.config, ...)
-WHOLE=(.config/nvim .claude/skills/testing)
+WHOLE=(.config/nvim .claude/skills/testing .claude/skills/worktree-agents)
 
 link() {  # link <path under home/>: symlink it to the same path in $HOME
   local src="$DOTFILES/home/$1" dst="$HOME/$1"
