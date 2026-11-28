@@ -46,6 +46,11 @@ wt -n 3 refactor "split train.py into data, model and loop modules"    # three a
 - `wt` works from any directory of the repo, including from inside another worktree.
 - The other agent knows nothing about this conversation. Write the prompt as a complete brief:
   the goal, the files, what is already known, how to tell it is done, and to commit when done.
+- `wt` returns 0 as soon as the window exists, even if the agent then fails to start. Read the
+  agent's pane a few seconds later: on failure it keeps the error on screen ("claude exited
+  with status 1, press enter"). The usual cause is a repository the user has never opened with
+  Claude ("Workspace trust not yet accepted"): accepting it is the user's decision, so tell
+  them to run `claude` there once, and close the failed window with `tmux kill-window -t <pane>`.
 - The shell pane links the repo's `data` folder and builds the worktree's own virtualenv
   (`wt-setup`), which can take a minute; the agent starts without waiting for it.
 
@@ -80,14 +85,22 @@ run it in the background and carry on with your own work.
 
 ```bash
 pane=%12; seen=false
-for _ in $(seq 180); do
+for i in $(seq 180); do
   tmux list-panes -a -F '#{pane_id}' | grep -qx "$pane" || { s=gone; break; }
   s=$(tmux show -pqv -t "$pane" @agent_state)
-  case "$s" in running) seen=true ;; waiting | done | error) break ;; *) $seen && break ;; esac
+  case "$s" in
+    running) seen=true ;;
+    waiting | done | error) break ;;
+    *) { $seen || [ "$i" -gt 10 ]; } && break ;;
+  esac
   sleep 3
 done
 echo "state: ${s:-idle}"
 ```
+
+`idle` after a wait means the agent is no longer working: either it finished and the user has
+already looked at its window (looking clears `done`), or it never started. Read its screen to
+tell which.
 
 `gone` means the pane was closed. `waiting` means the agent needs the user, not you: tell the
 user which window is waiting and for what. Do not type into another agent's pane with
