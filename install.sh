@@ -2,6 +2,7 @@
 # Set up these dotfiles. Safe to re-run.
 #   ./install.sh [links|settings|tools]    no argument: all three
 # System packages (needs sudo): zsh git curl make gcc xclip unzip jq libnotify-bin
+#   (macOS: jq, plus pngpaste and sioyek for LaTeX in nvim)
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "$0")" && pwd)"
@@ -27,7 +28,7 @@ links() {
   local d f prune=()
   for d in "${WHOLE[@]}"; do link "$d"; prune+=(-path "./$d" -o); done
   while IFS= read -r f; do link "$f"; done < <(
-    cd "$DOTFILES/home" && find . \( "${prune[@]}" -false \) -prune -o \( -type f -o -type l \) -printf '%P\n')
+    cd "$DOTFILES/home" && find . \( "${prune[@]}" -false \) -prune -o \( -type f -o -type l \) -print | sed 's|^\./||')  # no -printf on macOS
 }
 
 # Claude Code / Codex rewrite their settings files, which also hold machine

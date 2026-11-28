@@ -54,7 +54,7 @@ else tmux set -pu -t "$TMUX_PANE" @agent_state; fi
 badge "$window"
 tmux refresh-client -S 2>/dev/null
 
-if ! $looking && [ "$state" != "$current" ] && command -v notify-send >/dev/null; then
+if ! $looking && [ "$state" != "$current" ] && { command -v notify-send || command -v osascript; } >/dev/null; then
   where=$(tmux display -p -t "$TMUX_PANE" '#S:#I #W')
   case "$state" in
     waiting) msg=$(printf %s "$payload" | jq -r '.message // (if .tool_name then "Permesso richiesto: \(.tool_name)" else "Serve input" end)') ;;
@@ -62,6 +62,10 @@ if ! $looking && [ "$state" != "$current" ] && command -v notify-send >/dev/null
     error) msg=$(printf %s "$payload" | jq -r '.error // .message // "Errore"') ;;
     *) exit 0 ;;
   esac
-  notify-send -a "$agent" "$agent · $where" "$msg" 2>/dev/null &
+  if command -v notify-send >/dev/null; then
+    notify-send -a "$agent" "$agent · $where" "$msg" 2>/dev/null &
+  else  # macOS
+    osascript -e 'on run argv' -e 'display notification (item 3 of argv) with title (item 1 of argv) subtitle (item 2 of argv)' -e 'end run' "$agent" "$where" "$msg" 2>/dev/null &
+  fi
 fi
 exit 0
