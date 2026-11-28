@@ -128,6 +128,7 @@ wt --rm fix-loader
 ```
 
 It removes the worktree and its branch, and refuses if there are uncommitted changes or
-unmerged commits; do not force it, report what is left instead. Claude asks about its own
+unmerged commits, or while the Claude session in it is still open (the worktree is locked
+until the user exits it); do not force it, report what is left instead. Claude asks about its own
 worktree when it exits; Codex does not, so its worktrees always need `wt --rm`. Leave the
 windows open unless the user asked you to close them: they may still want to read them.
