@@ -62,6 +62,10 @@ the last line of your code:
   exposing only what the application needs, in its terms.
 - **Narrow integration tests for the wrapper against the real thing**: real files, a real local
   process, the same configuration as production, including failures and hangs.
+- **When the real thing is a server** (a database, a message broker), start it from the test in
+  a throwaway container with [Testcontainers](https://testcontainers.com/). It needs a Docker
+  daemon, in CI too, so these tests belong to the integration layer. Start the container once
+  per session; each test still builds its own state.
 - **The double sits below your wrapper**, at the third-party call (Shore's *Embedded Stub*), so
   tests above it run all of your real code. If the double replaces your own wrapper, nothing
   checks how the callers use the real wrapper.
