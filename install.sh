@@ -2,6 +2,7 @@
 # Set up these dotfiles. Safe to re-run.
 #   ./install.sh [links|settings|tools]    no argument: all three
 # System packages (needs sudo): zsh git curl make gcc xclip unzip jq libnotify-bin
+#   (xclip: Claude Code reads an image pasted from the clipboard with it)
 #   (macOS: jq, plus pngpaste and sioyek for LaTeX in nvim)
 set -euo pipefail
 
