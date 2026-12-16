@@ -1,0 +1,45 @@
+font-family = JetBrainsMono Nerd Font
+# 10.5 with one pixel less of height gives 18x39 pixel cells on this screen
+font-size = 10.5
+adjust-cell-height = -1
+background-opacity = 0.93
+
+# colours based on Tomorrow Night
+background = 1d1f21
+foreground = c5c8c6
+palette = 0=#1d1f21
+palette = 1=#cc6666
+palette = 2=#b5bd68
+palette = 3=#f0c674
+palette = 4=#81a2be
+palette = 5=#b294bb
+palette = 6=#8abeb7
+palette = 7=#c5c8c6
+palette = 8=#666666
+palette = 9=#d54e53
+palette = 10=#b9ca4a
+palette = 11=#e7c547
+palette = 12=#7aa6da
+palette = 13=#c397d8
+palette = 14=#70c0b1
+palette = 15=#eaeaea
+
+# inverted cursor and selection, a block cursor that does not blink, no question on closing
+cursor-color = cell-foreground
+cursor-text = cell-background
+selection-foreground = cell-background
+selection-background = cell-foreground
+cursor-style = block
+cursor-style-blink = false
+confirm-close-surface = false
+resize-overlay = never
+
+# a margin around the text, a top bar in the colours of the terminal
+window-padding-x = 8
+window-padding-y = 6
+gtk-toolbar-style = flat
+window-theme = ghostty
+mouse-hide-while-typing = true
+
+# keep the block cursor at the prompt; over ssh, install Ghostty's terminfo on the host or fall back to xterm-256color
+shell-integration-features = no-cursor,ssh-terminfo,ssh-env

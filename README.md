@@ -18,6 +18,21 @@ chsh -s "$(which zsh)"
 > Everything else (Neovim, tmux, fzf, ...) is installed for your user, without sudo,
 > so it works the same on a server. Running it again is safe.
 
+## Terminal
+
+`home/.config/ghostty` configures [Ghostty](https://ghostty.org/docs/install/binary).
+`install.sh` does not install it, since a server needs no terminal. On the laptop:
+
+- Ghostty: put its AppImage in `~/Applications` and link it as `~/.local/bin/ghostty`.
+- Its font, JetBrainsMono Nerd Font:
+
+```bash
+curl -LO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz
+mkdir -p ~/.local/share/fonts && tar -xf JetBrainsMono.tar.xz -C ~/.local/share/fonts && fc-cache -f
+```
+
+tmux is set up for it: true colour, clickable links, images, and `Shift-Enter` told apart from `Enter`.
+
 ## Agents in worktrees
 
 Press `prefix W` (the prefix is `Ctrl-a`) and type a name and a task:
