@@ -11,7 +11,16 @@
     "baseRef": "head"
   },
   "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "inline-images@claude-inline-images": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-inline-images": {
+      "source": {
+        "source": "github",
+        "repo": "STiXzoOR/claude-inline-images"
+      }
+    }
   },
   "hooks": {
     "SessionStart": [
