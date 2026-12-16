@@ -104,14 +104,30 @@ The status bar shows how much of the Claude, Codex and Antigravity plans you hav
 
 </details>
 
-<details>
-<summary><b>How the repo is organised</b></summary>
+## Repo structure
 
-| Path | What it is |
-| --- | --- |
-| `home/` | same layout as your home directory: every file is linked to the same place. Add a file there and run `./install.sh links` |
-| `fragments/` | the shareable part of the Claude Code, Codex and Antigravity settings, merged in by `./install.sh settings` (those tools rewrite their own files, so they are not linked) |
-| `home/.config/mise/config.toml` | the command-line tools and their versions; `mise upgrade` updates them |
-| `~/.zshrc.local` | settings for one machine only, not in the repo |
+```
+install.sh                    links, settings, tools: one step each, or all three
+home/                         same layout as your home directory
+├── .zshrc  .p10k.zsh         shell and prompt
+├── .tmux.conf                tmux
+├── .tmux/                    agent state on the tabs, plan usage, Claude resume
+├── .config/
+│   ├── ghostty/              terminal
+│   ├── nvim/                 Neovim
+│   ├── lazygit/              lazygit, with a commit message written by Claude
+│   ├── git/ignore            files ignored in every repo
+│   └── mise/config.toml      the command-line tools and their versions
+├── .local/bin/               wt, wt-setup: an agent in a new worktree
+├── .claude/                  status line and skills (testing, worktree-agents)
+├── .codex/                   reads the Codex plan usage
+└── .gemini/antigravity-cli/  status line
+fragments/                    the shareable part of the agents' settings
+templates/AGENTS.md           instructions for agents, to copy into a new project
+docs/                         the pictures of this readme
+```
 
-</details>
+- `home/`: every file is linked to the same place in your home. Add a file there and run `./install.sh links`.
+- `fragments/`: Claude Code, Codex and Antigravity rewrite their own settings files, so these are not linked but merged in by `./install.sh settings`.
+- `home/.config/mise/config.toml`: `mise upgrade` updates the tools.
+- `~/.zshrc.local`: settings for one machine only, not in the repo.
