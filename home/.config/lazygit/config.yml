@@ -92,7 +92,7 @@ customCommands:
         title: 'Add issue references (e.g. "fix #123", "re #123".)'
         key: "issue"
         condition: '{{ eq .Form.hasIssue "yes" }}'
-    command: 'git commit --message ''{{.Form.type}}{{ if .Form.scope }}({{ .Form.scope }}){{ end }}{{ if eq .Form.isBreaking "!" }}!{{ end }}: {{.Form.subject}}'' {{ if .Form.body }}--message ''{{ .Form.body }}''{{ end }}{{ if .Form.breaking }} --message ''BREAKING CHANGE: {{.Form.breaking}}''{{ end }}{{ if .Form.issue }} --message ''{{.Form.issue}}''{{ end }}'
+    command: '{{ $scope := "" }}{{ if .Form.scope }}{{ $scope = printf "(%s)" .Form.scope }}{{ end }}{{ $bang := "" }}{{ if eq .Form.isBreaking "!" }}{{ $bang = "!" }}{{ end }}git commit --message {{ printf "%s%s%s: %s" .Form.type $scope $bang .Form.subject | quote }}{{ if .Form.body }} --message {{ .Form.body | quote }}{{ end }}{{ if .Form.breaking }} --message {{ printf "BREAKING CHANGE: %s" .Form.breaking | quote }}{{ end }}{{ if .Form.issue }} --message {{ .Form.issue | quote }}{{ end }}'
     loadingText: "Creating conventional commit..."
   - key: "A"
     context: "files"
