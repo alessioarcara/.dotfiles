@@ -31,7 +31,7 @@ links() {
     cd "$DOTFILES/home" && find . \( "${prune[@]}" -false \) -prune -o \( -type f -o -type l \) -print | sed 's|^\./||')  # no -printf on macOS
 }
 
-# Claude Code / Codex rewrite their settings files, which also hold machine
+# Claude Code / Codex / Antigravity rewrite their settings files, which also hold machine
 # state (trust, auto mode), so they aren't linked: fragments/ holds the part
 # we version, merged in. Keys are deep-merged (the fragment wins), hooks are
 # appended per event unless one with the same command is already there.
@@ -52,6 +52,7 @@ merge() {  # merge <fragment> <settings file>
 settings() {
   merge claude-settings.json ~/.claude/settings.json
   merge codex-hooks.json ~/.codex/hooks.json
+  merge antigravity-settings.json ~/.gemini/antigravity-cli/settings.json
 }
 
 clone() { [[ -d "$2" ]] || git clone --depth=1 "$1" "$2"; }

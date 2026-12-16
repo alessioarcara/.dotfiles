@@ -64,7 +64,7 @@ needs you:
 | :---: | :---: | :---: | :---: |
 | working | waiting for you | done | error |
 
-The status bar shows how much of the Claude and Codex plans you have used.
+The status bar shows how much of the Claude, Codex and Antigravity plans you have used.
 
 > [!TIP]
 > From a shell, `wt fix-loader <task>` does the same as `prefix W`, and
@@ -110,7 +110,7 @@ The status bar shows how much of the Claude and Codex plans you have used.
 | Path | What it is |
 | --- | --- |
 | `home/` | same layout as your home directory: every file is linked to the same place. Add a file there and run `./install.sh links` |
-| `fragments/` | the shareable part of the Claude Code and Codex settings, merged in by `./install.sh settings` (those tools rewrite their own files, so they are not linked) |
+| `fragments/` | the shareable part of the Claude Code, Codex and Antigravity settings, merged in by `./install.sh settings` (those tools rewrite their own files, so they are not linked) |
 | `home/.config/mise/config.toml` | the command-line tools and their versions; `mise upgrade` updates them |
 | `~/.zshrc.local` | settings for one machine only, not in the repo |
 

@@ -1,14 +1,16 @@
 #!/bin/sh
-# tmux status segment: Claude or Codex plan usage, from a cache file.
-#   usage.sh claude   cache written by ~/.claude/statusline.sh on every Claude turn
-#   usage.sh codex    cache refreshed here, in background, every 5 minutes
+# tmux status segment: Claude, Codex or Antigravity plan usage, from a cache file.
+#   usage.sh claude        cache written by ~/.claude/statusline.sh on every Claude turn
+#   usage.sh antigravity   cache written by ~/.gemini/antigravity-cli/statusline.sh while agy runs
+#   usage.sh codex         cache refreshed here, in background, every 5 minutes
 # Prints nothing for an agent that is not installed on this machine.
 case "$1" in
   claude) icon="✻" color="#D97757" stale_after=600 ;;
   codex) icon="⬡" color="#10A37F" stale_after=900 ;;
+  antigravity) icon="✦" color="#4285F4" stale_after=600 bin=agy ;;
   *) exit 2 ;;
 esac
-command -v "$1" >/dev/null 2>&1 || exit 0
+command -v "${bin:-$1}" >/dev/null 2>&1 || exit 0
 cache="$HOME/.cache/$1-usage.json"
 age=$(( $(date +%s) - $(stat -c %Y "$cache" 2>/dev/null || stat -f %m "$cache" 2>/dev/null || echo 0) ))
 if [ "$1" = codex ] && [ "$age" -gt 300 ]; then
