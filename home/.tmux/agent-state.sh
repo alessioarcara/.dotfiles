@@ -39,7 +39,11 @@ case "$event" in
     case "$ntype" in permission_prompt | elicitation_dialog) state=waiting ;; *) exit 0 ;; esac ;;
   Stop) state=done ;;
   StopFailure) state=error ;;
-  SessionStart | SessionEnd) state= ;;
+  SessionStart)  # remember the conversation, for claude-resume.sh after a restart
+    [ "$agent" = claude ] &&
+      tmux set -p -t "$TMUX_PANE" @claude_session "$(printf %s "$payload" | jq -r .session_id)"
+    state= ;;
+  SessionEnd) state= ;;
   *) exit 0 ;;
 esac
 
