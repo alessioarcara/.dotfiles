@@ -1,0 +1,9 @@
+# Shared git settings; name and email stay in ~/.gitconfig, one per machine
+[core]
+	editor = nvim
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	side-by-side = false
